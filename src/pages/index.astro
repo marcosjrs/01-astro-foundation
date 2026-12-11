@@ -1,4 +1,7 @@
 ---
+const name = "Marcos José Rivera Souto";
+const titlePage = "Mi primer proyecto con Astro";
+const description = "Bienvenido a mi primer proyecto con Astro. Aquí aprenderás los conceptos básicos de este framework moderno para construir sitios web rápidos y optimizados.";
 ---
 
 <html lang="en">
@@ -8,10 +11,10 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Mi primer proyecto con Astro</title>
+		<title>{titlePage}</title>
 	</head>
 	<body>
-		<h1>Marcos José Rivera Souto</h1>
-		<p>Bienvenido a mi primer proyecto con Astro. Aquí aprenderás los conceptos básicos de este framework moderno para construir sitios web rápidos y optimizados.</p>
+		<h1>{name}</h1>
+		<p>{description}</p>
 	</body>
 </html>
