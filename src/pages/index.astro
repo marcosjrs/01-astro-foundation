@@ -1,4 +1,5 @@
 ---
+import Navbar from '../components/Navbar.astro';
 const name = "Marcos José Rivera Souto";
 const titlePage = "Mi primer proyecto con Astro";
 const description = "Bienvenido a mi primer proyecto con Astro. Aquí aprenderás los conceptos básicos de este framework moderno para construir sitios web rápidos y optimizados.";
@@ -14,6 +15,7 @@ const description = "Bienvenido a mi primer proyecto con Astro. Aquí aprenderá
 		<title>{titlePage}</title>
 	</head>
 	<body>
+		<Navbar />
 		<h1>{name}</h1>
 		<p>{description}</p>
 	</body>
