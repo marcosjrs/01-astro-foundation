@@ -1,5 +1,6 @@
 ---
 const titlePage = "Sobre mi primer proyecto con Astro"; 
+const dateBuild = new Date().toLocaleTimeString()
 ---
 
 <html lang="en">
@@ -16,5 +17,21 @@ const titlePage = "Sobre mi primer proyecto con Astro";
 		<p>Este proyecto es una introducción a Astro, un framework moderno para construir sitios web rápidos y optimizados.</p>
 		<p>En este sitio, aprenderás los conceptos básicos de Astro y cómo crear páginas web eficientes y modernas.</p>
 		<p>Espero que disfrutes explorando este proyecto y aprendiendo junto a mí.</p>
+
+		<div>
+			Fecha y hora de entrada:  {dateBuild}
+		</div>
+		<div>
+			Fecha y hora actual real: <span id="currentDate"></span>
+		</div>
+
+		<script>
+			const currentDateElement = document.getElementById("currentDate") as HTMLSpanElement;
+			if (currentDateElement) {
+				currentDateElement.textContent = new Date().toLocaleString();
+			}
+		</script>
+
+	
 	</body>
 </html>
