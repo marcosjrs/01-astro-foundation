@@ -1,39 +1,36 @@
 ---
-import Navbar from '../components/Navbar.astro';
-const titlePage = "Sobre mi primer proyecto con Astro"; 
-const dateBuild = new Date().toLocaleTimeString()
+// src/pages/index.astro
+import MainLayout from "../layouts/MainLayout.astro";
+const titlePage = "Sobre mi";
+const description = "Bienvenido a mi primer proyecto con Astro. Aquí aprenderás los conceptos básicos de este framework moderno para construir sitios web rápidos y optimizados.";
+const dateBuild = new Date().toLocaleTimeString();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{titlePage}</title>
-	</head>
-	<body>
-		<Navbar /> 
-		<h1>Contenido sobre mi primer proyecto con Astro</h1>
-		<p>Este proyecto es una introducción a Astro, un framework moderno para construir sitios web rápidos y optimizados.</p>
-		<p>En este sitio, aprenderás los conceptos básicos de Astro y cómo crear páginas web eficientes y modernas.</p>
-		<p>Espero que disfrutes explorando este proyecto y aprendiendo junto a mí.</p>
+<MainLayout title={titlePage} description={description}>
+	<h1>{titlePage}</h1>
+	<p>
+		Este proyecto es una introducción a Astro, un framework moderno para
+		construir sitios web rápidos y optimizados.
+	</p>
+	<p>
+		En este sitio, aprenderás los conceptos básicos de Astro y cómo crear
+		páginas web eficientes y modernas.
+	</p>
+	<p>
+		Espero que disfrutes explorando este proyecto y aprendiendo junto a mí.
+	</p>
 
-		<div>
-			Fecha y hora de entrada:  {dateBuild}
-		</div>
-		<div>
-			Fecha y hora actual real: <span id="currentDate"></span>
-		</div>
+	<div>Fecha y hora de entrada: {dateBuild}</div>
+	<div>
+		Fecha y hora actual real: <span id="currentDate"></span>
+	</div>
 
-		<script>
-			const currentDateElement = document.getElementById("currentDate") as HTMLSpanElement;
-			if (currentDateElement) {
-				currentDateElement.textContent = new Date().toLocaleString();
-			}
-		</script>
-
-	
-	</body>
-</html>
+	<script>
+		const currentDateElement = document.getElementById(
+			"currentDate",
+		) as HTMLSpanElement;
+		if (currentDateElement) {
+			currentDateElement.textContent = new Date().toLocaleString();
+		}
+	</script>
+</MainLayout>
